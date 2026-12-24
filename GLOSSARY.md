@@ -69,8 +69,20 @@ A versioned file (Markdown or structured JSON) produced by a **Phase** or **Run*
 _Avoid_: Transcript, chat log
 
 **Gate**:
-A deterministic pause point unifying human alignment checkpoints, deferred high-risk tool approvals, and automated verification checks before a **Run** or **Workflow** advances.
+A pause point, always opened by deterministic rules, that unifies alignment checkpoints, deferred high-risk tool approvals, and verification checks before a **Run** or **Workflow** advances. It is resolved by a human, an automated check, or, under **Auto Mode**, **Action Review**.
 _Avoid_: Blocker, per-turn popup
+
+**Auto Mode**:
+A policy that lets **Action Review** resolve eligible **Gates** in place of a human, without ever overriding a hard deny, budget, or **Runner** limit.
+_Avoid_: Bypass mode, YOLO mode, unattended mode
+
+**Action Review**:
+The check of a proposed tool call before it runs, ending in exactly one of allow, deny, or wait at a **Gate**.
+_Avoid_: Classifier, guardrail, monitor, supervisor agent
+
+**Security State**:
+The record, kept outside any context window, of untrusted inputs, sensitive reads, and past denials that **Action Review** relies on.
+_Avoid_: Memory, Run State, audit log, provenance ledger
 
 **Run**:
 A single discrete wake-to-sleep execution of an **Agent** or **Workflow**, tracked by its **Run State** and scoped **Artifacts**.
